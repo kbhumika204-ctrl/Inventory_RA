@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" fill="none">
+  <!-- Round stand -->
+  <ellipse cx="60" cy="94" rx="48" ry="11" fill="#b5a3a6" opacity="0.4"/>
+  <path d="M16 86 L16 93 A44 10 0 0 0 104 93 L104 86 Z" fill="#e8dcdc"/>
+  <ellipse cx="60" cy="86" rx="44" ry="10" fill="#ffffff"/>
+
+  <!-- Soft 3D Cloud -->
+  <path d="M30 72 C18 72 14 58 24 50 C26 36 42 28 56 34 C66 20 88 24 92 42 C104 44 106 60 96 68 C94 71 90 72 86 72 Z" fill="#e8dcdc"/>
+  <path d="M30 67 C18 67 14 53 24 45 C26 31 42 23 56 29 C66 15 88 19 92 37 C104 39 106 55 96 63 C94 66 90 67 86 67 Z" fill="#ffffff"/>
+  <ellipse cx="46" cy="36" rx="9" ry="5" fill="#ffdcc0" opacity="0.45"/>
+
+  <!-- Thick 3D Pink Upload Arrow -->
+  <polygon points="60,40 42,60 52,60 52,82 68,82 68,60 78,60" fill="#526785"/>
+  <polygon points="60,40 68,60 78,60" fill="#8fa3bf"/>
+  <polygon points="60,40 60,82 68,82 68,60 78,60" fill="#2c3b52"/>
+  <rect x="52" y="60" width="8" height="22" fill="#526785"/>
+  <polygon points="60,40 42,60 52,60 60,60" fill="#8fa3bf"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" fill="none">
+  <!-- Round stand -->
+  <ellipse cx="60" cy="94" rx="48" ry="11" fill="#b5a3a6" opacity="0.4"/>
+  <path d="M16 86 L16 93 A44 10 0 0 0 104 93 L104 86 Z" fill="#e8dcdc"/>
+  <ellipse cx="60" cy="86" rx="44" ry="10" fill="#ffffff"/>
+
+  <!-- Left carton (Peach) -->
+  <polygon points="22,50 42,40 62,50 42,60" fill="#ffdcc0"/>
+  <polygon points="22,50 42,60 42,84 22,74" fill="#f7b07f"/>
+  <polygon points="42,60 62,50 62,74 42,84" fill="#c47743"/>
+  <polygon points="30,46 36,43 56,53 50,56" fill="#ffffff"/>
+
+  <!-- Right carton (White) -->
+  <polygon points="56,50 76,40 96,50 76,60" fill="#ffffff"/>
+  <polygon points="56,50 76,60 76,84 56,74" fill="#e8dcdc"/>
+  <polygon points="76,60 96,50 96,74 76,84" fill="#b5a3a6"/>
+  <polygon points="64,46 70,43 90,53 84,56" fill="#8fa3bf"/>
+
+  <!-- Top carton (Pink) -->
+  <polygon points="39,24 59,14 79,24 59,34" fill="#8fa3bf"/>
+  <polygon points="39,24 59,34 59,56 39,46" fill="#526785"/>
+  <polygon points="59,34 79,24 79,46 59,56" fill="#2c3b52"/>
+  <polygon points="47,20 53,17 73,27 67,30" fill="#ffdcc0"/>
+</svg>

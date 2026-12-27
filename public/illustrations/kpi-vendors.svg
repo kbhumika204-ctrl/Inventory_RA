@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" fill="none">
+  <!-- Round stand -->
+  <ellipse cx="60" cy="94" rx="48" ry="11" fill="#b5a3a6" opacity="0.4"/>
+  <path d="M16 86 L16 93 A44 10 0 0 0 104 93 L104 86 Z" fill="#e8dcdc"/>
+  <ellipse cx="60" cy="86" rx="44" ry="10" fill="#ffffff"/>
+
+  <!-- Back Tall Building -->
+  <polygon points="42,26 60,17 78,26 60,35" fill="#8fa3bf"/>
+  <polygon points="42,26 60,35 60,82 42,73" fill="#e8dcdc"/>
+  <polygon points="60,35 78,26 78,73 60,82" fill="#b5a3a6"/>
+  <polygon points="42,26 60,17 78,26 60,35" fill="#526785" opacity="0.5"/>
+  <!-- Roof lip -->
+  <polygon points="40,24 60,14 80,24 60,34" fill="#8fa3bf"/>
+  <polygon points="40,24 60,34 60,38 40,28" fill="#526785"/>
+  <polygon points="60,34 80,24 80,28 60,38" fill="#2c3b52"/>
+  <!-- Windows -->
+  <polygon points="46,40 50,42 50,48 46,46" fill="#ffffff"/>
+  <polygon points="53,43.5 57,45.5 57,51.5 53,49.5" fill="#ffffff"/>
+  <polygon points="46,52 50,54 50,60 46,58" fill="#ffffff"/>
+  <polygon points="53,55.5 57,57.5 57,63.5 53,61.5" fill="#ffffff"/>
+
+  <!-- Left Building (Peach wall + Pink roof) -->
+  <polygon points="20,48 36,40 52,48 36,56" fill="#8fa3bf"/>
+  <polygon points="20,48 36,56 36,86 20,78" fill="#ffdcc0"/>
+  <polygon points="36,56 52,48 52,78 36,86" fill="#c47743"/>
+  <polygon points="18,47 36,38 54,47 36,56" fill="#8fa3bf"/>
+  <polygon points="18,47 36,56 36,59 18,50" fill="#526785"/>
+  <polygon points="36,56 54,47 54,50 36,59" fill="#2c3b52"/>
+  <polygon points="24,62 29,64.5 29,70.5 24,68" fill="#ffffff"/>
+
+  <!-- Right Building (White wall + Pink roof) -->
+  <polygon points="66,46 82,38 98,46 82,54" fill="#8fa3bf"/>
+  <polygon points="66,46 82,54 82,86 66,78" fill="#e8dcdc"/>
+  <polygon points="82,54 98,46 98,78 82,86" fill="#b5a3a6"/>
+  <polygon points="64,45 82,36 100,45 82,54" fill="#8fa3bf"/>
+  <polygon points="64,45 82,54 82,57 64,48" fill="#526785"/>
+  <polygon points="82,54 100,45 100,48 82,57" fill="#2c3b52"/>
+  <polygon points="86,60 91,57.5 91,64 86,66.5" fill="#ffffff"/>
+</svg>

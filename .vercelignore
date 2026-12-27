@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+images
+*.xlsx
+*.pdf
+tmp
+docs
+tests
+coverage

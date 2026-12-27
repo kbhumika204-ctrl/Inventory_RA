@@ -1,0 +1,41 @@
+{
+  "name": "enterprise-inventory-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1 — Master Management, Configurable SKU Engine & 100k+ Bulk Import (Next.js + TypeScript + PostgreSQL)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:seed": "node scripts/seed.mjs",
+    "worker:import": "node scripts/import-worker.mjs",
+    "worker:sync": "node scripts/sync-worker.mjs",
+    "test:unit": "node --test tests/sku-and-validation.test.mjs tests/phase2-calculations.test.mjs tests/phase3-sales-gst.test.mjs tests/phase4-sync-security.test.mjs tests/phase5-security-rbac.test.mjs",
+    "test:generate-xlsx": "node scripts/generate-test-xlsx.mjs"
+  },
+  "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32",
+    "clsx": "^2.1.1",
+    "exceljs": "^4.4.0",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.4",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.14.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2"
+  }
+}
