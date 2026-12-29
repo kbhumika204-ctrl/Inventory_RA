@@ -83,7 +83,13 @@ export const vendorSchema = z.object({
   code: z.string().trim().toUpperCase().min(1).max(32),
   name: z.string().trim().min(2).max(200),
   contactPerson: z.string().trim().max(120).optional().nullable(),
-  phone: z.string().trim().max(32).optional().nullable(),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\d{0,10}$/, "Contact number must contain only digits (up to 10 digits).")
+    .optional()
+    .or(z.literal(""))
+    .nullable(),
   email: z.string().trim().email().optional().or(z.literal("")).nullable(),
   gstin: z.string().trim().toUpperCase().max(20).optional().nullable(),
   pan: z.string().trim().toUpperCase().max(15).optional().nullable(),
@@ -102,7 +108,13 @@ export const customerSchema = z.object({
   code: z.string().trim().toUpperCase().min(1).max(32),
   name: z.string().trim().min(2).max(200),
   contactPerson: z.string().trim().max(120).optional().nullable(),
-  phone: z.string().trim().max(32).optional().nullable(),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\d{0,10}$/, "Contact number must contain only digits (up to 10 digits).")
+    .optional()
+    .or(z.literal(""))
+    .nullable(),
   email: z.string().trim().email().optional().or(z.literal("")).nullable(),
   gstin: z.string().trim().toUpperCase().max(20).optional().nullable(),
   addressLine1: z.string().trim().max(250).optional().nullable(),

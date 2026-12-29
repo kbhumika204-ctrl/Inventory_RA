@@ -219,8 +219,17 @@ export default function CustomersPage() {
                   <input value={form.contactPerson} onChange={(e) => setForm({ ...form, contactPerson: e.target.value })} className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Phone</label>
-                  <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs" />
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Contact No.</label>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    pattern="[0-9]*"
+                    placeholder="Up to 10 digits"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value.replace(/\D/g, "").slice(0, 10) })}
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm"
+                  />
                 </div>
                 <div className="sm:col-span-2">
                   <label className="mb-1 block text-xs font-medium text-[var(--text)]">Email</label>

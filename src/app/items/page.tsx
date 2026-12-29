@@ -76,7 +76,6 @@ export default function ItemsPage() {
 
   // Attributes
   const [categories, setCategories] = useState<AttrOption[]>([]);
-  const [subcategories, setSubcategories] = useState<AttrOption[]>([]);
   const [genders, setGenders] = useState<AttrOption[]>([]);
   const [colors, setColors] = useState<AttrOption[]>([]);
   const [sizes, setSizes] = useState<AttrOption[]>([]);
@@ -96,7 +95,6 @@ export default function ItemsPage() {
     legacyCode: "",
     skuYear: String(new Date().getFullYear()),
     categoryName: "",
-    subcategoryName: "",
     genderName: "",
     colorName: "",
     sizeName: "",
@@ -118,7 +116,6 @@ export default function ItemsPage() {
       .then((j) => {
         if (j?.data) {
           setCategories(j.data.categories ?? []);
-          setSubcategories(j.data.subcategories ?? []);
           setGenders(j.data.genders ?? []);
           setColors(j.data.colors ?? []);
           setSizes(j.data.sizes ?? []);
@@ -182,7 +179,6 @@ export default function ItemsPage() {
       legacyCode: "",
       skuYear: String(new Date().getFullYear()),
       categoryName: "",
-      subcategoryName: "",
       genderName: "",
       colorName: "",
       sizeName: "",
@@ -206,7 +202,6 @@ export default function ItemsPage() {
       legacyCode: item.legacy_code ?? "",
       skuYear: item.sku_year,
       categoryName: item.category_name,
-      subcategoryName: item.subcategory_name ?? "",
       genderName: item.gender_name ?? "",
       colorName: item.color_name ?? "",
       sizeName: item.size_name ?? "",
@@ -256,7 +251,6 @@ export default function ItemsPage() {
             legacyCode: form.legacyCode || null,
             skuYear: form.skuYear,
             categoryName: form.categoryName.trim(),
-            subcategoryName: form.subcategoryName.trim() || null,
             genderName: form.genderName.trim() || null,
             colorName: form.colorName.trim() || null,
             sizeName: form.sizeName.trim() || null,
@@ -341,23 +335,23 @@ export default function ItemsPage() {
       }
     >
       {/* Search & Multi-Facet Filter Bar */}
-      <div className="mb-4 ls-card p-4 shadow-xs">
-        <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-4">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[var(--muted)]" />
+      <div className="mb-5 ls-card p-5 shadow-xs">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="relative sm:col-span-2 lg:col-span-6">
+            <Search className="absolute left-3.5 top-3 h-4 w-4 text-[var(--muted)]" />
             <input
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search SKU, product name, legacy code, HSN…"
-              className="w-full rounded-lg border border-[var(--card-edge)] py-2 pl-9 pr-3 text-xs outline-none focus:border-[var(--soft-edge)] focus:ring-2 focus:ring-[var(--soft)]"
+              className="w-full rounded-lg border border-[var(--card-edge)] bg-white py-2.5 pl-10 pr-4 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
             />
           </div>
 
           <select
             value={categoryId}
             onChange={(e) => setCategoryId(e.target.value)}
-            className="rounded-lg border border-[var(--card-edge)] px-2.5 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--soft-edge)] md:col-span-2"
+            className="w-full rounded-lg border border-[var(--card-edge)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -370,7 +364,7 @@ export default function ItemsPage() {
           <select
             value={genderId}
             onChange={(e) => setGenderId(e.target.value)}
-            className="rounded-lg border border-[var(--card-edge)] px-2.5 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--soft-edge)] md:col-span-2"
+            className="w-full rounded-lg border border-[var(--card-edge)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
           >
             <option value="">All Genders</option>
             {genders.map((g) => (
@@ -383,9 +377,9 @@ export default function ItemsPage() {
           <select
             value={colorId}
             onChange={(e) => setColorId(e.target.value)}
-            className="rounded-lg border border-[var(--card-edge)] px-2.5 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--soft-edge)] md:col-span-1"
+            className="w-full rounded-lg border border-[var(--card-edge)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
           >
-            <option value="">Colour</option>
+            <option value="">All Colours</option>
             {colors.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -396,9 +390,9 @@ export default function ItemsPage() {
           <select
             value={sizeId}
             onChange={(e) => setSizeId(e.target.value)}
-            className="rounded-lg border border-[var(--card-edge)] px-2.5 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--soft-edge)] md:col-span-1"
+            className="w-full rounded-lg border border-[var(--card-edge)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
           >
-            <option value="">Size</option>
+            <option value="">All Sizes</option>
             {sizes.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -409,7 +403,7 @@ export default function ItemsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-[var(--card-edge)] px-2.5 py-2 text-xs text-[var(--text)] outline-none focus:border-[var(--soft-edge)] md:col-span-2"
+            className="w-full rounded-lg border border-[var(--card-edge)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)] sm:col-span-2 lg:col-span-2"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Only</option>
@@ -417,7 +411,7 @@ export default function ItemsPage() {
           </select>
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-[11px] text-[var(--muted)]">
+        <div className="mt-3 flex items-center justify-between text-xs text-[var(--muted)]">
           <span>Showing {items.length} loaded rows (50 per keyset page)</span>
           {queryMs !== null && (
             <span className="font-mono text-[var(--link)]">DB query: {queryMs} ms</span>
@@ -530,35 +524,35 @@ export default function ItemsPage() {
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-[#1d2438]/40" onClick={() => setDrawerOpen(false)} />
-          <div className="relative flex h-full w-full max-w-xl flex-col bg-white shadow-2xl">
+          <div className="relative flex h-full w-full max-w-2xl flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--card-edge)] px-6 py-4">
               <div>
-                <h2 className="text-base font-semibold text-[var(--text)]">
+                <h2 className="text-lg font-bold text-[var(--text)]">
                   {editing ? `Edit Item — ${editing.sku}` : "Create Product"}
                 </h2>
                 {editing && (
-                  <p className="font-mono text-[10px] text-[var(--muted)]">Permanent ID: {editing.id}</p>
+                  <p className="font-mono text-xs text-[var(--muted)]">Permanent ID: {editing.id}</p>
                 )}
               </div>
-              <button onClick={() => setDrawerOpen(false)} className="text-[var(--muted)] hover:text-[var(--text)]">
+              <button onClick={() => setDrawerOpen(false)} className="rounded-lg p-1 text-[var(--muted)] hover:bg-[var(--bg)] hover:text-[var(--text)]">
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-5">
               {formError && (
-                <div className="flex items-start gap-2 rounded-lg border border-[var(--soft-edge)] bg-[var(--soft)] p-3 text-xs text-[var(--text)]">
+                <div className="flex items-start gap-2 rounded-lg border border-[var(--soft-edge)] bg-[var(--soft)] p-3.5 text-sm text-[var(--text)]">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
 
               {similarItems.length > 0 && (
-                <div className="rounded-lg border border-[var(--soft-edge)] bg-[var(--soft)] p-3 text-xs">
+                <div className="rounded-lg border border-[var(--soft-edge)] bg-[var(--soft)] p-3.5 text-sm">
                   <div className="mb-2 font-semibold text-[var(--text)]">Similar Existing Products:</div>
                   <ul className="space-y-1">
                     {similarItems.map((s) => (
-                      <li key={s.id} className="flex justify-between font-mono text-[11px] text-[var(--text)]">
+                      <li key={s.id} className="flex justify-between font-mono text-xs text-[var(--text)]">
                         <span>{s.sku} — {s.name}</span>
                         <span className="text-[var(--accent-edge)]">{Math.round(Number(s.score) * 100)}% match</span>
                       </li>
@@ -567,117 +561,108 @@ export default function ItemsPage() {
                 </div>
               )}
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Product Name *</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Product Name *</label>
                   <input
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                    placeholder="Enter product name"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Description</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Description</label>
                   <textarea
                     rows={2}
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                    placeholder="Optional product description"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
 
                 {!editing && (
                   <>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">
-                        Manual SKU (leave blank to auto-generate)
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">
+                        Manual SKU
                       </label>
                       <input
                         value={form.sku}
                         onChange={(e) => setForm({ ...form, sku: e.target.value.toUpperCase() })}
-                        placeholder="Auto-generated via SKU Engine"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--soft-edge)]"
+                        placeholder="Leave blank to auto-generate"
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 font-mono text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Year *</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Year *</label>
                       <input
                         value={form.skuYear}
-                        onChange={(e) => setForm({ ...form, skuYear: e.target.value })}
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--soft-edge)]"
+                        onChange={(e) => setForm({ ...form, skuYear: e.target.value.replace(/\D/g, "").slice(0, 4) })}
+                        inputMode="numeric"
+                        maxLength={4}
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 font-mono text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Category / Patch *</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Category / Patch *</label>
                       <input
                         list="cat-list"
                         value={form.categoryName}
                         onChange={(e) => setForm({ ...form, categoryName: e.target.value })}
                         placeholder="Type e.g. Patches, Stickers…"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                       <datalist id="cat-list">
                         {categories.map((c) => <option key={c.id} value={c.name} />)}
                       </datalist>
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Subcategory</label>
-                      <input
-                        list="subcat-list"
-                        value={form.subcategoryName}
-                        onChange={(e) => setForm({ ...form, subcategoryName: e.target.value })}
-                        placeholder="Optional"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
-                      />
-                      <datalist id="subcat-list">
-                        {subcategories.map((s) => <option key={s.id} value={s.name} />)}
-                      </datalist>
-                    </div>
-                    <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Gender</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Gender</label>
                       <input
                         list="gender-list"
                         value={form.genderName}
                         onChange={(e) => setForm({ ...form, genderName: e.target.value })}
                         placeholder="e.g. Mens, Kids (blank → 00)"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                       <datalist id="gender-list">
                         {genders.map((g) => <option key={g.id} value={g.name} />)}
                       </datalist>
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Colour</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Colour</label>
                       <input
                         list="color-list"
                         value={form.colorName}
                         onChange={(e) => setForm({ ...form, colorName: e.target.value })}
                         placeholder="e.g. Red, Blue (blank → 00)"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                       <datalist id="color-list">
                         {colors.map((c) => <option key={c.id} value={c.name} />)}
                       </datalist>
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">Size</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Size</label>
                       <input
                         list="size-list"
                         value={form.sizeName}
                         onChange={(e) => setForm({ ...form, sizeName: e.target.value })}
                         placeholder="e.g. Small, M, L (blank → 00)"
-                        className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                        className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                       />
                       <datalist id="size-list">
                         {sizes.map((s) => <option key={s.id} value={s.name} />)}
                       </datalist>
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="mb-1 block text-xs font-medium text-[var(--text)]">
+                      <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">
                         Product Image (auto-saved in <code>images/&lt;SKU&gt;</code>)
                       </label>
-                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[var(--card-edge)] bg-[var(--bg-light)] px-3 py-2 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg)]">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-[var(--card-edge)] bg-[var(--bg-light)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg)]">
                         <ImagePlus className="h-4 w-4 text-[var(--accent)]" />
                         <span>{newPhotoFile ? newPhotoFile.name : "Choose image (JPG / PNG / WebP)"}</span>
                         <input
@@ -692,15 +677,16 @@ export default function ItemsPage() {
                 )}
 
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">HSN Code</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">HSN Code</label>
                   <input
                     value={form.hsnCode}
                     onChange={(e) => setForm({ ...form, hsnCode: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--soft-edge)]"
+                    placeholder="e.g. 5807"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 font-mono text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">GST Rate (%)</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">GST Rate (%)</label>
                   <input
                     type="number"
                     min="0"
@@ -708,28 +694,29 @@ export default function ItemsPage() {
                     step="0.01"
                     value={form.gstRate}
                     onChange={(e) => setForm({ ...form, gstRate: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--soft-edge)]"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 font-mono text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Legacy / Old Code</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Legacy / Old Code</label>
                   <input
                     value={form.legacyCode}
                     onChange={(e) => setForm({ ...form, legacyCode: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--soft-edge)]"
+                    placeholder="Optional"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 font-mono text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[var(--text)]">Unit</label>
+                  <label className="mb-1.5 block text-sm font-semibold text-[var(--text)]">Unit</label>
                   <input
                     value={form.unitOfMeasure}
                     onChange={(e) => setForm({ ...form, unitOfMeasure: e.target.value })}
-                    className="w-full rounded-lg border border-[var(--card-edge)] px-3 py-2 text-xs outline-none focus:border-[var(--soft-edge)]"
+                    className="w-full rounded-lg border border-[var(--card-edge)] px-3.5 py-2.5 text-sm text-[var(--text)] outline-none focus:border-[var(--dark-light)]"
                   />
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-medium text-[var(--text)]">
+              <label className="flex items-center gap-2.5 text-sm font-medium text-[var(--text)]">
                 <input
                   type="checkbox"
                   checked={form.isActive}
