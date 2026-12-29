@@ -74,7 +74,8 @@ export default function SyncStatusPage() {
         <div className="border-b border-[var(--card-edge)] px-5 py-3.5 text-sm font-semibold text-[var(--text)]">
           Synchronization Run History
         </div>
-        <table className="w-full text-left text-xs">
+        <div className="table-scroll">
+          <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-[var(--bg-light)] text-[11px] uppercase text-[var(--muted)]">
             <tr>
               <th className="px-4 py-3">Started</th>
@@ -107,6 +108,7 @@ export default function SyncStatusPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </AppShell>
   );

@@ -135,7 +135,8 @@ export default function CustomersPage() {
       </div>
 
       <div className="overflow-hidden ls-card">
-        <table className="w-full text-left text-xs">
+        <div className="table-scroll">
+          <table className="w-full min-w-[680px] text-left text-sm">
           <thead className="bg-[var(--bg-light)] text-[11px] uppercase tracking-wider text-[var(--muted)]">
             <tr>
               <th className="px-4 py-3">Code</th>
@@ -183,6 +184,7 @@ export default function CustomersPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       {drawerOpen && (

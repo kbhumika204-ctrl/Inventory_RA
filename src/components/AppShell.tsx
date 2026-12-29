@@ -118,7 +118,7 @@ function BrandMark({ dark }: { dark?: boolean }) {
         <img
           src="/roman-logo.jpg"
           alt="Roman Accessories"
-          className="h-11 w-auto object-contain"
+          className="h-9 sm:h-11 w-auto object-contain"
         />
       </div>
       <div className="leading-none hidden sm:block">
@@ -204,7 +204,7 @@ export function AppShell({
         className="sticky top-0 z-50 border-b border-white/10"
         style={{ background: "#0b0d12" }}
       >
-        <div className="mx-auto flex h-[74px] max-w-[1400px] items-center justify-between gap-4 px-5 pt-2 pb-1 sm:px-8">
+        <div className="mx-auto flex h-[64px] sm:h-[74px] max-w-[1400px] items-center justify-between gap-3 px-4 pt-1.5 pb-1 sm:px-8">
           <BrandMark dark />
 
           {/* Desktop Horizontal Navigation with Dropdown Menus */}
@@ -391,7 +391,7 @@ export function AppShell({
         {fullBleed ? (
           children
         ) : (
-          <div className="mx-auto max-w-[1400px] px-5 py-6 sm:px-8">
+          <div className="mx-auto max-w-[1400px] px-4 py-5 sm:px-8 sm:py-6">
             {children}
           </div>
         )}
